@@ -1,74 +1,75 @@
 # 3D Conway's Game of Life
 
-Simulation interactive du Jeu de la Vie de Conway en **3 dimensions**, avec rendu 3D en temps réel et outils de recherche de structures stables via solveur SAT.
+Interactive simulation of Conway's Game of Life in **3 dimensions**, with real-time 3D rendering and tools for finding stable structures using a SAT solver.
 
-🌐 **[Voir la démonstration interactive](https://nardre.com/Tipe/Conway-Game-of-life-in-3D)**
+**[Presentation here](https://nardre.com/Tipe/Conway-Game-of-life-in-3D)**
 
 ![Python](https://img.shields.io/badge/Python-3.12-blue) ![Raylib](https://img.shields.io/badge/Raylib-5.5-green)
 
-## Fonctionnement
+## How it works
 
-Le jeu de la vie classique est étendu à la 3D avec un voisinage de 26 cellules (cube 3×3×3 moins le centre). Les règles sont paramétrables sous la forme **(EL, EU, FL, FU)** :
+The classic Game of Life is extended to 3D with a neighborhood of 26 cells (3×3×3 cube minus the center). The rules are configurable as **(EL, EU, FL, FU)** :
 
-| Paramètre | Signification |
+| Parameter | Meaning |
 |---|---|
-| `EL` / `EU` | Bornes du nombre de voisins pour qu'une cellule **survive** |
-| `FL` / `FU` | Bornes du nombre de voisins pour qu'une cellule **naisse** |
+| `EL` / `EU` | Neighbor count bounds for a cell to **survive** |
+| `FL` / `FU` | Neighbor count bounds for a dead cell to **be born** |
 
-La règle par défaut est `(5, 7, 6, 6)`.
+Default rule: `(5, 7, 6, 6)`.
 
-### Optimisation
-La simulation n'itère que sur les cellules **modifiées** depuis la dernière génération (`updates_cellules`, `updates_voisins`), ce qui permet de simuler des milliers de cellules en temps réel.
+### Optimization
+The simulation only iterates over cells **modified since the last generation** (`updates_cellules`, `updates_voisins`), allowing thousands of cells to be simulated in real time.
 
 ## Installation
 
 ```bash
-# Dépendances
+# Dependencies
 pip install raylib
 
-# Optionnel — pour la recherche de structures avec Z3
+# Optional — for structure search with Z3
 pip install z3-solver
 ```
 
-## Utilisation
+## Usage
 
 ```bash
 python3 main.py
 ```
 
-## Contrôles
+## Controls
 
-| Touche | Action |
+| Key | Action |
 |---|---|
-| `W` `A` `S` `D` | Se déplacer |
-| `Espace` / `Ctrl` | Monter / Descendre |
+| `W` `A` `S` `D` | Move |
+| `Space` / `Ctrl` | Move up / down |
 | `Shift` | Sprint |
-| `Clic gauche` | Ajouter une cellule |
-| `Clic droit` | Supprimer une cellule |
-| `B` / `N` | Génération suivante (une / en continu) |
+| `Left click` | Add a cell |
+| `Right click` | Remove a cell |
+| `B` / `N` | Next generation (once / continuously) |
 | `R` | Reset |
-| `V` | Soupe primordiale aléatoire |
-| `C` | Spawner une space barrier |
-| `U` | Créer un mur (coordonnées dans le terminal) |
-| `Y` | Marquer/démarquer une cellule interdite |
-| `I` | Mode développeur (affiche voisins et états) |
-| `H` | Sauvegarder dans un fichier preset |
-| `K` / `L` | Capturer / libérer le curseur |
+| `V` | Spawn a random primordial soup |
+| `C` | Spawn a space barrier |
+| `U` | Create a wall (enter coordinates in terminal) |
+| `Y` | Mark/unmark a forbidden cell |
+| `I` | Developer mode (shows neighbors and states) |
+| `H` | Save current state to a preset file |
+| `K` / `L` | Capture / release cursor |
 
 ## Structure
 
-| Fichier | Rôle |
+| File | Role |
 |---|---|
-| `main.py` | Point d'entrée, boucle principale |
-| `carte.py` | Grille 3D, ajout/suppression de cellules |
-| `conway.py` | Logique d'une génération |
-| `cellule.py` | Classe cellule |
-| `fonctionnement.py` | Rendu 3D, presets, outils d'édition |
-| `joueur.py` | Déplacements caméra |
-| `constante.py` | Constantes physiques et caméra |
-| `door.py` | Recherche de structures stables via solveur Z3 |
-| `calcul.py` | Benchmark des performances de simulation |
+| `main.py` | Entry point, main loop |
+| `carte.py` | 3D grid, cell addition/removal |
+| `conway.py` | Generation logic |
+| `cellule.py` | Cell class |
+| `fonctionnement.py` | 3D rendering, presets, editing tools |
+| `joueur.py` | Camera movement |
+| `constante.py` | Physics and camera constants |
+| `door.py` | Stable structure search via Z3 SAT solver |
+| `calcul.py` | Simulation performance benchmark |
 
-## Recherche de structures (Z3)
+## Structure search (Z3)
 
-`door.py` utilise le solveur SAT **Z3** pour trouver automatiquement des configurations stables selon les règles de survie/naissance. Les résultats sont exportés dans des fichiers `.txt` et peuvent être chargés dans la simulation via `Z3_displayer`.
+`door.py` uses the **Z3** SAT solver to automatically find stable configurations based on the survival/birth rules. Results are exported to `.txt` files and can be loaded into the simulation via `Z3_displayer`.
+
