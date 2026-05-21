@@ -1,0 +1,66 @@
+Slide 1
+
+"Good morning, my name is Ethan Souvanlananh. Today, I will present my research on finding a 3D successor to Conway’s Game of Life."
+Slide 2
+
+"First, what is the idea behind my approach? In 1949, John von Neumann studied cellular automata and their ability to self-replicate. A cellular automaton is a mathematical model consisting of a grid of cells, where each cell has a state. This state evolves according to a local rule based on the cell itself and its neighborhood (a finite set of cells). He created an automaton that reads a program as input and constructs the associated machine. Thus, cellular automata are indeed capable of self-replication."
+Slide 3
+
+"In 1970, Conway sought an automaton capable of self-replication but with much simpler and more realistic rules than Von Neumann’s, which was essentially a mini-computer. He created the Game of Life on a 2D grid where cells have only two states: alive or dead. In this model, a cell's neighborhood consists of the 8 surrounding cells."
+Slide 4
+
+"The local rule is based on three conditions: survival, death, and birth. A cell survives if it is alive and has 2 or 3 neighbors; it dies of overpopulation if it has 4 or more, or of isolation if it has fewer than 2. A new cell is born if it has exactly 3 neighbors. We can encode these rules using a quadruplet (EL​,EU​,FL​,FU​), representing the intervals for survival and fertility. For example, on the left diagram, the 4 cells have 3 neighbors, so they survive... (Blinker example)."
+Slide 5
+
+"Thanks to these rules, Conway identified three main families of structures: stable structures (like the block), oscillators (like the blinker, which returns to its initial state), and gliders (which return to a stable state but shifted in space)."
+Slide 6
+
+"As part of this TIPE, I studied Conway’s Game of Life within a 3D grid, using a different local rule."
+Slide 7
+
+"Why change the local rule? If I kept the 2-3-3-3 rule in 3D, I would face unbounded growth, making the emergence of stable structures, oscillators, or gliders impossible."
+Slide 8
+
+"I chose the 5-7-6-6 rule, based on the cube and blinker structures presented earlier. I later discovered that the 5-7-6-6 rule is one of the rare rules where gliders emerge naturally from a 'primordial soup'."
+Slide 9
+
+"With these rules, I achieve limited growth and the emergence of gliders, oscillators, and stable structures."
+Slide 10
+
+"Once the rules were established, I searched for specific structures using three different techniques."
+Slide 11
+
+"My first technique involves a genetic algorithm. I start with 10 random individuals, observe their generations, and assign a score. I then mutate the best ones to eventually obtain optimized structures. The score is based on the number of cells and births. This allowed me, for example, to obtain this 'totem'."
+Slide 12
+
+"By prioritizing the number of cells, I obtained many large, stable structures, such as this square."
+Slide 13
+
+"By maximizing the number of births, I discovered several oscillators."
+Slide 14
+
+"The second technique used is brute force. When Conway designed his game, he tested initial structures and observed their evolution. We notice that several initial structures can lead to the same result, while others can be totally different, unpredictable, and complex."
+Slide 15
+
+"I tested all possibilities within a 5×5×2 volume, similar to Conway's approach. To filter out known structures, I used linearization. Since structures were sometimes disconnected, I used a Breadth-First Search (BFS) to separate connected components."
+Slide 16
+
+"This led to the discovery of a horizontal glider and other unique structures."
+Slide 17
+
+"The third method used is an SMT solver, specifically Z3, released by Microsoft in 2012. Researchers who previously worked on 3D Game of Life did not have access to such technology. Z3 is an SMT solver, a tool that finds variable assignments to make a logical formula satisfiable. Unlike a SAT solver, Z3 can handle mathematical formulas. It uses the CDCL algorithm (an evolution of DPLL), which assigns values and uses backtracking. With this, I found stable structures by inputting a boolean formula: either a cell is alive and stays alive, or it is dead and does not come to life. I found a huge number of stable figures, even though the number of possibilities is staggering."
+Slide 18
+
+"Here is an example of stable figures in 10×10 and 8×8, as well as a special structure we will study later."
+Slide 19
+
+"Once we have our structures, the goal is self-replication. To achieve this, we must make the game Turing-complete, meaning it can theoretically run any program—including itself. In 2D, we have 'glider guns', simple structures that produce infinite gliders. This is analogous to electricity, allowing us to build AND and NOT gates. This is how the 2D Game of Life was proven Turing-complete. In 2012, someone even built the Game of Life inside the Game of Life. For our 3D rules, the probability of finding such a structure by chance is nearly zero; its existence in 2D is due to the ease with which gliders appear."
+Slide 20
+
+"The alternative found by researchers is to build a 'space barrier' that prevents cell generation on one of the three axes. It’s as if we were running the 2D Game of Life between the walls of the space barrier."
+Slide 21
+
+"There was no explanation of how researchers found this space barrier, but using Z3, I managed to find a structure with the exact same properties."
+Slide 22
+
+"By placing a glider gun in the generator, a problem arises: finding a gate. Using Z3, I demonstrated that a stable gate does not exist. We would therefore need to find an oscillator capable of handling the transition between two gliders."

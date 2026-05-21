@@ -1,0 +1,16 @@
+by Nardre
+
+credits:
+based on Carte Bays work:
+Complex Systems 1 (1987) 373-400
+Candidates for the Game of Life in Three Dimensions'
+Carter Bays
+Department of Computer Sc ienc e, University of So uth Carolina,
+Columbia, SC 29208, USA
+
+usefull fonction:
+"preset" file, try using preset(carte, "preset/period15glider.txt") or press h
+"RLE" file, try using fonction RLE(carte, "{your_name_file_here}")
+"hashlife" file is an attempt to implement "hashlife" (too slow)
+"generateur" file is a genetic algorithm for finding structures (not working at all)
+

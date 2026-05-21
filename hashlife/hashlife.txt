@@ -1,0 +1,13 @@
+quadtree/macrocell:
+    taille k
+    4 pointeurs vers des quadtree de taille k-1: nw ne sw se
+    1 pointeurs taille k-1: result
+  
+    si k==0:
+        {1, 0}
+    si k==1:
+        2^(8) = 256 possibilites
+    
+    
+https://www.drdobbs.com/jvm/an-algorithm-for-compressing-space-and-t/184406478
+https://web.archive.org/web/20220131050938/https://jennyhasahat.github.io/hashlife.html

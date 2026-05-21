@@ -1,0 +1,115 @@
+1ere diapo
+Bonjour, je m'appelle Ethan Souvanlananh et je vais vous presenter ma demarche pour trouver un successeur en dimension 3 du jeu de la vie de Conway.
+
+2eme diapo
+Premierement, quel est l'idee derriere ma demarche ?
+En 1949, Von neumann etudie les automates cellulaires et leurs abilites a se repliquer.
+alors un automate cellulaire est un modele mathematique composes d'une grille de cellules et ou
+ chaque cellule possede un etat. l'etat d'une cellule evolue suivant une regle locale qui 
+depend de son etat et de celui de son voisinage, un ensemble finis de celules.
+il cree un automate qui lit en entree un programme et construit la machine associe.
+donc oui les automates cellulaires peuvent se repliquer.
+
+3eme diapo.
+en 1970, conway cherche un automate capable de se repliquer mais avec des regles beaucoup plus simple et realiste que Von Neumann qui a cree une sorte de mini ordinateur.
+Il cree ainsi le jeu de la vie se jouant sur une grille 2d ou les cellules ne peuvent posseder que 2 etats: vivante ou morte ou le voisinages d'une cellulesont les 8 cellules autour
+
+4eme diapo:
+la regle locale se base sur 3 regles: une de survie de mort et de naissance.
+une celulle survie si elle est en vie et qu'elle a 2 ou 3 voisins
+meur de surpopulation si elle en a 4 ou plus eto d'isolation si elle en a moins de 1
+vient a la vie si elle a exactement 4 voisins.
+on peut coder ces 3 regles par un quadruplet EL Eu Fl Fu qui represent l'intervales de voisins
+pour qu'une cellule n'exispire pas et pour qu'elle se fertilise
+par exemple des 4 cellules sur la chema de gauche ont 3 voisins elles survivent et 
+... (blinker)
+
+5 eme diapo:
+grace a ces regles conway distingue 3 grandes familles de structures (ensembles de cellules)
+des strucctures stables comme le carre des oscilateur comme le blinker qui revient a sa position 
+initial et des planeur qui revienent a une position stable mais decaler.
+
+6 eme diapo:
+j'ai donc etudie dans le cadre de ce tipe le jeu de la vie de conway mais dans une grille de 
+dimension 3
+avec une regle locale differents.
+
+7 eme diapo:
+Pourquoi changer de regle locale?
+si je garde la regle 2, 3, 3, 3 j'ai un probleme de croissance non borne et donc aucune apparition de structures satble ou d;oscilateur ou de planneyr possible.
+
+8 eme diapo:
+j'ai donc choisi la regle 5 7 6 6 en m'apuyant sur les strucutres de cubes et de clignotant presenter precedement. plus tard j'ai devouvert que la regle 5 7 6 6 fait partie des rares regles
+ou il y a une apartiition delgider naturelle a partir d'une soupe primordiale
+
+9 eme diapo:
+avec ces regles j'obtient une croissance limitee et une aparation de planneur oscilateur et de
+structures stable.
+
+10 eme diapo:
+une fois que nous avons la regle j'ai cherche des structures
+et pour ca j'ai cherche 3 techniques diferents.
+
+11 eme diapo:
+ma premiere technique est l'utilisation d'un algorithme genetique. j'ai 10 individus choisi
+aleatoirement regarde les generation et jatribue un score puis je mute les meilleurs et a la fin j;obtiens les meilleurs structuer.
+pour le score j'ai mis le nombre de cellules et le noimbre de naissance.
+j'ai ainsi pu obtenir ce totem par exemple.
+
+12 eme diapo en favorisant le nombres de cellules j'ai obtenu beaucoup de strucutres stable est grosse comme ce caree.
+
+13 eme diapo:
+en maximisant le nombre de naissance j'ai obtenu plusieurs oscilateur.
+
+14 eme diapo:
+une deuxieme technique utilise est le brute force.
+quand conway realisa son jeu il testa des structures initales et regarda comment evolue.
+on remarque que plusieurs structures initailaes conduit au meme resulatats ou peut etre totatlement different et implredictible et complex.
+
+15 eme diapo:
+j'ai donc teste toute les possibilites dans un 5x5 avec 2 d'epaissuer comme l'a pu faire conway.
+et pour filtrer les strucures deja connus j'ai lineariser. et parfois les strucutres etait
+separes donc j'ai utilise un bfs pour separer les coposantes commexes.
+
+16 eme diapo:
+decouveres d'un planneur horizontal
+et d;autres structures
+
+17 eme diapo:
+la troisieme methode utilise est un SMT solver
+notamment Z3 produit par microsoft en 2012.
+les chercheurs qui ont travaille sur le jeu de la vie een dimension 3 n'avaient pas acces a une telle technologies.
+z3 est un SMT solver, c'est a dire un outil permetant de trouver des affectation de variablees qui rent une formule logique satisfiable. la diference avec un sat solver est que z3 peut aussi resoudre des formules logiques contenant des maths.
+elle utilise des l'algorithe CDCL qui est une evolution de DPLL et qui constiste grosso modo a 
+affecter des valeurs aux variables et de et regardes des si ca satisfait et du backtracking.
+acec ca j;ai pu trouver des structures stabels en lui donnant la formule booleene ici:
+soit une cellule est en vie et le reste soit elle mort et ne vient pas a la vie
+j'ai pu trouver enermoement de sfigures stables toutes alors que le nombre de possiblites est eaberrant
+
+diapo 18:
+voici un exemple de figure stable en 10x10 8x8 et la une structure spetaile que l'on va etudie apres.
+
+diapo 19:
+une fois qu'on a nos structures l'idee a la base est de s'auto repliquer?
+et pour cela on va rentre le jeu turing complet et donc theorqieuement il pourra faire tourner nimport quel programme nottament lui.
+en dimension 2 nous avons un gun glider, une structure simple qui produit des planneur a l'infini 
+cela est l'anologue de l'electricite et l'on peut contruire facilement une porte AND et une porte NOT avec et c'est comme ca que le jeu de la vie de conway en dimension 2 a ete rendu turing complet. en 2012 quelqu'un a construit le jeu de la vie de conway dans le jeu de la vie de conway.
+pour nos regles la probabilite de trouver une telle structure par hasard et quasiment nulle,
+le fait que cette structure existe dans le jeu de la vide en dimension 2 est du a la simplicite a d'apparition de planneur.
+
+diapo 20:
+l'alternative a ca qui a ete trouve par les chercheurs est de construire une space barrier qui vaempecher la generation de cellules sur 1 des trois axes comme
+c'est comme si l'on avait le jeu de la vie de conway en dimension 2 entre les mur du space barrier.
+
+diapo 21:
+aucune explication n'a ete dit sur comment les chercheur ont trouver ce space barrier, surement avec l'idee de trouver mais z3 a reussi a trouver une strucutere ayant les memes propritete que les space barrier.
+
+diapo 22:
+en mettant  un gun glider dans le generateur et de lae faire sortir pb trouver une porte.
+une porte stable n'existe pas demontrer avec z3
+il faudrait donc trouver un oscilateur capable de sattisfaire la transition entre deux glider
+
+diapo 23:
+rien d'interresannt
+.
+

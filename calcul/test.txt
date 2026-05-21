@@ -1,0 +1,135 @@
+c O(n3)
+8: Temps d'exécution : 0.083954 secondes
+16: Temps d'exécution : 0.695200 secondes
+24: Temps d'exécution : 3.833034 secondes
+32: Temps d'exécution : 5.725151 secondes
+40: Temps d'exécution : 18.187707 secondes
+48: Temps d'exécution : 30.774298 secondes
+56: Temps d'exécution : 46.304764 secondes
+64: Temps d'exécution : 45.329679 secondes
+72: Temps d'exécution : 105.933564 secondes
+80: Temps d'exécution : 145.127590 secondes
+88: Temps d'exécution : 170.481123 secondes
+96: Temps d'exécution : 249.341642 secondes
+104: Temps d'exécution : 280.329536 secondes
+112: Temps d'exécution : 367.465222 secondes
+120: Temps d'exécution : 451.270675 secondes
+128: segmentation fault
+
+python3 O(n)
+8: Temps écoulé : 0.002424001693725586 secondes
+16: Temps écoulé : 0.024797677993774414 secondes
+24: Temps écoulé : 0.09430813789367676 secondes
+32: Temps écoulé : 0.2690889835357666 secondes
+40: Temps écoulé : 0.6970341205596924 secondes
+48: Temps écoulé : 1.5463230609893799 secondes
+56: Temps écoulé : 2.7422935962677 secondes
+64: Temps écoulé : 4.482129096984863 secondes
+72: Temps écoulé : 6.081351280212402 secondes
+80: Temps écoulé : 8.464927196502686 secondes
+88: Temps écoulé : 11.637144565582275 secondes
+96: Temps écoulé : 15.794269800186157 secondes
+104: Temps écoulé : 21.385236740112305 secondes
+112: Temps écoulé : 26.82819128036499 secondes
+120: Temps écoulé : 34.73578882217407 secondes
+128: Temps écoulé : 41.87426400184631 secondes
+
+
+python3 hashlife
+8: Temps écoulé : 0.14112305641174316 secondes
+16: Temps écoulé : 4.023332834243774 secondes
+24: Temps écoulé : 11.319957733154297 secondes
+32: Temps écoulé : 33.13479709625244 secondes
+40: Temps écoulé : 32.28431010246277 secondes
+48: Temps écoulé : 61.181087255477905 secondes
+56: Temps écoulé : 106.52681589126587 secondes
+64: Temps écoulé : 296.91474294662476 secondes
+
+
+
+
+
+
+
+classique:
+0: Temps d'exécution : 47.172017 secondes
+125: Temps d'exécution : 45.004217 secondes
+1000: Temps d'exécution : 45.042951 secondes
+3375: Temps d'exécution : 45.015976 secondes
+8000: Temps d'exécution : 45.026465 secondes
+15625: Temps d'exécution : 45.035537 secondes
+27000: Temps d'exécution : 45.166352 secondes
+42875: Temps d'exécution : 45.004279 secondes
+64000: Temps d'exécution : 44.961768 secondes
+91125: Temps d'exécution : 44.929204 secondes
+125000: Temps d'exécution : 45.044279 secondes
+166375: Temps d'exécution : 45.233086 secondes
+216000: Temps d'exécution : 45.318765 secondes
+274625: Temps d'exécution : 45.166352 secondes
+
+reverse:
+0: Temps écoulé : 0.0008015632629394531 secondes
+125: Temps écoulé : 0.006534099578857422 secondes
+1000: Temps écoulé : 0.06046915054321289 secondes
+3375: Temps écoulé : 0.22359514236450195 secondes
+8000: Temps écoulé : 0.6034510135650635 secondes
+15625: Temps écoulé : 1.0185050964355469 secondes
+27000: Temps écoulé : 3.4322049617767334 secondes
+42875: Temps écoulé : 11.399481534957886 secondes
+64000: Temps écoulé : 37.8093683719635 secondes
+91125: Temps écoulé : 43.915671825408936 secondes
+125000: Temps écoulé : 15.381754636764526 secondes
+166375: Temps écoulé : 10.767746210098267 secondes
+216000: Temps écoulé : 12.44781231880188 secondes
+274625: Temps écoulé : 16.865123510360718 secondes
+
+0: Temps écoulé : 0.0005326271057128906 secondes
+125: Temps écoulé : 14.12995195388794 secondes
+1000: Temps écoulé : 17.65658712387085 secondes
+3375: Temps écoulé : 21.67628788948059 secondes
+8000: Temps écoulé : 28.505069494247437 secondes
+15625: Temps écoulé : 60.02027344703674 secondes
+27000: Temps écoulé : 167.44789481163025 secondes
+42875: Temps écoulé : 474.5753095149994 secondes
+64000: Temps écoulé : 759.2975771427155 secondes
+91125: Temps écoulé : 781.3753969669342 secondes
+125000: Temps écoulé : 926.0884139537811 secondes
+166375: Temps écoulé : 147.64561367034912 secondes
+216000: Temps écoulé : 80.65849828720093 secondes
+274625: Temps écoulé : 47.80657172203064 secondes
+
+
+pic 64
+
+c > python3 check
+28log2(taille)n2 check
+
+vide -> 0 isolation check
+2/3 -> opti check
+complet -> 0 surpopulation check
+
+2**(3*3) = 512 check
+2**(3*3*3) = 134 217 728 check
+2**(3*3) = 512 check
+
+bordure de hashlife
+competitive programming complexity
+
+rules ego
+SAT 6
+sat solver
+> np complet 
+
+classique (python3)
+0: Temps d'exécution : 0.000407 secondes
+5: Temps d'exécution : 0.780162 secondes
+10: Temps d'exécution : 6.046106 secondes
+15: Temps d'exécution : 20.557241 secondes
+20: Temps d'exécution : 49.118234 secondes
+25: Temps d'exécution : 96.514269 secondes
+30: Temps d'exécution : 166.497698 secondes
+35: Temps d'exécution : 265.914016 secondes
+40: Temps d'exécution : 402.910475 secondes
+45: Temps d'exécution : 567.399669 secondes
+50: Temps d'exécution : 773.073514 secondes
+
